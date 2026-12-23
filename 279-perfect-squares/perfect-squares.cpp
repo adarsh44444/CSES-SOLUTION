@@ -1,17 +1,17 @@
 class Solution {
 public:
-int solve(int n,vector<int> &dp){
-    if(n==0||n<0) return 0;
-    int maxi=1e9;
-    if(dp[n]!=-1) return dp[n];
-    for(int i=1;i*i<=n;i++){
-        int res=1+solve(n-i*i,dp);
-        maxi=min(maxi,res);
-    }
-    return dp[n]=maxi;
+int dp[10001][101];
+int solve(int n,int i){
+    if(n==0) return 0;
+    if(n<0) return 1e9;
+    if(i==1) return n;
+    if(dp[n][i]!=-1) return dp[n][i];
+    int ans1=1+solve(n-i*i,i);
+    int ans2=solve(n,i-1);
+    return dp[n][i]=min(ans1,ans2);
 }
     int numSquares(int n) {
-        vector<int> dp(n+1,-1);
-        return solve(n,dp);
+        memset(dp,-1,sizeof(dp));
+        return solve(n,sqrt(n));
     }
 };
